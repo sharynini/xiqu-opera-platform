@@ -1,0 +1,152 @@
+/**
+ * 戏曲平台 - 中国风全局主题
+ * 路径: xiqu-frontend/src/styles/theme.css
+ */
+:root {
+  --xiqu-red: #C62D2D;
+  --xiqu-red-dark: #8B0000;
+  --xiqu-gold: #D4AF37;
+  --xiqu-gold-light: #E5C76B;
+  --xiqu-black: #1A1A1A;
+  --xiqu-bg: #F5F5F0;
+  --xiqu-font-title: "Source Han Serif SC", "Noto Serif SC", "STKaiti", "KaiTi", "华文楷体", serif;
+  --xiqu-font-body: "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --xiqu-card-radius: 12px;
+  --xiqu-card-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  --xiqu-card-border: 1px solid rgba(198, 45, 45, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--xiqu-font-body);
+  background-color: var(--xiqu-bg);
+  background-image:
+    radial-gradient(ellipse at 20% 0%, rgba(198, 45, 45, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 100%, rgba(212, 175, 55, 0.06) 0%, transparent 50%);
+  color: var(--xiqu-black);
+  margin: 0;
+}
+
+h1, h2, h3, h4, .xiqu-title {
+  font-family: var(--xiqu-font-title);
+}
+
+/* 卡片 */
+.xiqu-card {
+  background: #fff;
+  border-radius: var(--xiqu-card-radius);
+  box-shadow: var(--xiqu-card-shadow);
+  border: var(--xiqu-card-border);
+}
+
+/* 印章装饰 */
+.seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 6px;
+  background: var(--xiqu-red);
+  color: #fff;
+  font-family: var(--xiqu-font-title);
+  font-size: 14px;
+  border-radius: 4px;
+  transform: rotate(-6deg);
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.15);
+}
+
+.seal-round {
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+}
+
+/* 主按钮 */
+.xiqu-btn-primary,
+.el-button--primary {
+  background: linear-gradient(135deg, var(--xiqu-red) 0%, var(--xiqu-red-dark) 100%) !important;
+  border: none !important;
+  border-radius: 8px !important;
+  letter-spacing: 1px;
+  font-family: var(--xiqu-font-body);
+}
+
+.xiqu-btn-primary:hover,
+.el-button--primary:hover {
+  filter: brightness(1.08);
+}
+
+/* 发帖按钮 */
+.xiqu-create-btn {
+  background: linear-gradient(135deg, var(--xiqu-red), var(--xiqu-red-dark)) !important;
+  border: none !important;
+  border-radius: 24px !important;
+  padding: 10px 24px !important;
+  font-size: 15px !important;
+  letter-spacing: 2px;
+}
+
+.xiqu-create-btn .plus {
+  font-size: 18px;
+  margin-right: 4px;
+  font-weight: 700;
+}
+
+/* 输入框聚焦 */
+.el-input__wrapper.is-focus,
+.el-textarea__inner:focus {
+  box-shadow: 0 0 0 2px rgba(198, 45, 45, 0.15) !important;
+}
+
+/* 区块标题 */
+.xiqu-section-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.xiqu-section-header h2 {
+  margin: 0;
+  font-size: 24px;
+  color: var(--xiqu-red);
+  letter-spacing: 4px;
+}
+
+.xiqu-section-line {
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, var(--xiqu-gold), transparent);
+}
+
+/* 折扇加载 */
+.xiqu-fan-loading {
+  display: inline-block;
+  font-size: 48px;
+  animation: xiquFanOpen 1.2s ease-in-out infinite;
+}
+
+@keyframes xiquFanOpen {
+  0%, 100% { transform: rotate(-18deg) scale(0.92); opacity: 0.75; }
+  50% { transform: rotate(18deg) scale(1.08); opacity: 1; }
+}
+
+/* 页脚 */
+.xiqu-footer {
+  background: linear-gradient(135deg, var(--xiqu-black) 0%, #2a2a2a 100%);
+  padding: 32px 20px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.xiqu-footer a {
+  color: var(--xiqu-gold);
+  text-decoration: none;
+}

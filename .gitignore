@@ -1,0 +1,50 @@
+# ===== 环境变量与密钥 =====
+.env
+.env.local
+.env.*.local
+.env.*
+!.env.example
+# 前端构建配置（只含公开地址）可提交
+!xiqu-frontend/.env.production
+*.pem
+*.key
+
+# ===== 本地备份 =====
+_backup*/
+
+# ===== 系统文件 =====
+.DS_Store
+Thumbs.db
+
+# ===== Java / Maven =====
+target/
+*.class
+*.jar
+*.war
+!.mvn/wrapper/maven-wrapper.jar
+.mvn/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+
+# ===== Node / 前端 =====
+node_modules/
+dist/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.vite/
+
+# ===== 日志与运行数据 =====
+logs/
+*.log
+
+# ===== 编辑器 =====
+.vscode/
+*.swp
+*.swo
+
+# 本地上传的视频等文件
+xiqu-backend/uploads/

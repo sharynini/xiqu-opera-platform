@@ -1,0 +1,96 @@
+# 公共配置（所有环境共享）
+# 敏感信息一律通过环境变量注入，禁止在本文件中填写真实密钥
+spring:
+  application:
+    name: xiqu-platform
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/xiqu_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=UTF-8&connectionCollation=utf8mb4_unicode_ci}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: ${DB_POOL_MAX:20}
+      minimum-idle: ${DB_POOL_MIN:5}
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+  servlet:
+    multipart:
+      # 项目已不再提供文件上传，保持较小的请求体上限
+      max-file-size: 2MB
+      max-request-size: 2MB
+  jackson:
+    time-zone: Asia/Shanghai
+    date-format: yyyy-MM-dd HH:mm:ss
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+
+server:
+  port: ${SERVER_PORT:8081}
+  shutdown: graceful
+
+# 接口文档（springdoc）：开发环境访问 http://localhost:8081/swagger-ui.html ，生产环境默认关闭
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: method
+    persist-authorization: true
+  paths-to-match: /api/**
+
+# 剧目种子数据：启动时把 seed/operas.json 中数据库还没有的剧目（按剧名判断）导入，已有剧目不会被覆盖
+xiqu:
+  seed:
+    operas-enabled: ${XIQU_SEED_OPERAS:true}
+
+# DeepSeek AI（api-key 必须经环境变量 DEEPSEEK_API_KEY 注入）
+deepseek:
+  api-url: ${DEEPSEEK_API_URL:https://api.deepseek.com}
+  api-key: ${DEEPSEEK_API_KEY:}
+  model: ${DEEPSEEK_MODEL:deepseek-chat}
+  connect-timeout-seconds: ${DEEPSEEK_CONNECT_TIMEOUT:10}
+  read-timeout-seconds: ${DEEPSEEK_READ_TIMEOUT:60}
+
+# JWT（secret 必须经环境变量 JWT_SECRET 注入，长度 >= 32 字节）
+jwt:
+  secret: ${JWT_SECRET}
+  # access token 有效期（毫秒），默认 2 小时
+  access-expiration: ${JWT_ACCESS_EXPIRATION:7200000}
+  # refresh token 有效期（毫秒），默认 7 天
+  refresh-expiration: ${JWT_REFRESH_EXPIRATION:604800000}
+
+# 应用自定义配置
+app:
+  # 允许的跨域来源，多个用逗号分隔
+  cors-allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+  # 限流配置
+  rate-limit:
+    # AI 问答：每 IP 每分钟次数
+    ai-chat-per-minute: ${RATE_LIMIT_AI_CHAT:10}
+    # 登录：每 IP 每分钟次数
+    login-per-minute: ${RATE_LIMIT_LOGIN:10}
+    # 注册：每 IP 每小时次数
+    register-per-hour: ${RATE_LIMIT_REGISTER:20}
+    # AI 问答：每个登录用户每分钟次数
+    ai-chat-per-user-minute: ${RATE_LIMIT_AI_USER_MINUTE:5}
+    # AI 问答：每个登录用户每天总次数
+    ai-chat-per-user-day: ${RATE_LIMIT_AI_USER_DAY:100}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
