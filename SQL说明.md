@@ -9,9 +9,9 @@
 | 部分 | 内容 |
 |---|---|
 | 建库 | `CREATE DATABASE IF NOT EXISTS xiqu_db`（不再使用 `DROP DATABASE`，避免误删数据） |
-| 表结构 | 8 张表全部 `CREATE TABLE IF NOT EXISTS`，索引内联在建表语句中：`user`、`user_interest`、`opera`、`recommend_feedback`、`post`、`comment`、`user_favorite`、`ai_chat_log` |
+| 表结构 | 10 张表全部 `CREATE TABLE IF NOT EXISTS`，索引内联在建表语句中：`user`、`user_interest`、`opera`、`recommend_feedback`、`post`、`comment`、`user_favorite`、`ai_chat_log`、`user_like`、`admin_audit_log` |
 | 补索引 | 存储过程检查 `information_schema`，为**已存在的旧表**补齐缺失索引（含 `opera(category)`、`opera(view_count)`、`post(status, created_at)`、`comment(post_id, status)`、`recommend_feedback(user_id, feedback_type)`、`ai_chat_log(created_at)`） |
-| 演示数据 | 20 部经典剧目、1 个演示用户、5 篇帖子、3 条评论。**仅在对应表为空时插入**，重复执行不会产生重复数据 |
+| 演示数据 | SQL 脚本含 20 部经典剧目、2 个演示用户（shary / admin）、5 篇帖子、3 条评论；应用启动时再从 seed 导入 60 部剧目，合计 80 部。**仅在对应表为空时插入**，重复执行不会产生重复数据 |
 
 ## 二、执行方式
 
@@ -39,8 +39,8 @@ volumes:
 
 ## 三、注意事项
 
-- 演示账号：`shary`（普通用户）与 `admin`（管理员），密码向维护者索取；上线前请删除演示账号。
-- 管理员账号不内置，注册后手动提升：
+- 演示账号：`shary`（普通用户）与 `admin`（管理员）均已内置，密码向维护者索取；上线前请删除演示账号。
+- 如需新增管理员，先注册后手动提升角色：
   ```sql
   UPDATE user SET role = 'admin' WHERE username = '你的管理员账号';
   ```

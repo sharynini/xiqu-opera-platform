@@ -170,7 +170,7 @@ export default {
           id: 1,
           title: '京剧《贵妃醉酒》舞台赏析',
           content: '梅兰芳先生的《贵妃醉酒》将旦角的身段与唱腔融为一体。百花亭中，杨玉环举杯独饮，醉态婀娜，水袖翻飞间尽显盛唐风华。「海岛冰轮初转腾」一句，把贵妃的孤寂与傲骨唱得入木三分。',
-          username: '戏迷雅韵',
+          username: 'shary',
           viewCount: 286,
           commentCount: 15,
           createdAt: new Date(Date.now() - 3600000).toISOString()
