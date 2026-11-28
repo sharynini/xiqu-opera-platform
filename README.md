@@ -25,7 +25,7 @@ Traditional Chinese opera has hundreds of regional genres and thousands of plays
 | Area | Features |
 |---|---|
 | Opera library | Genre filters, keyword search, detail pages with synopsis / characters / famous lines, likes and favorites |
-| AI assistant | RAG over 381 knowledge chunks, multi-turn follow-up questions, streaming output (SSE), clickable source citations |
+| AI assistant | RAG over 321 knowledge chunks, multi-turn follow-up questions, streaming output (SSE), clickable source citations |
 | Recommendation | Hybrid scoring, explainable per-item reasons, like / "not interested" feedback loop, diversity control, async AI summary with caching |
 | Community | Posts, comments, likes, sensitive-word filtering |
 | Admin | Data overview, ECharts dashboards, play / user / post management, audit log |
@@ -72,7 +72,7 @@ flowchart LR
     L --> A["Answer with [1][2] citations<br/>+ clickable source links"]
 ```
 
-- **Chunking.** Each play is split into a *basic-info* chunk, one chunk per synopsis paragraph and a *famous-lines* chunk — 381 chunks in total for 80 plays — so retrieval can pinpoint the exact paragraph that answers a question.
+- **Chunking.** Each play is split into a *basic-info* chunk, one chunk per synopsis paragraph and a *famous-lines* chunk — 321 chunks in total for 80 plays — so retrieval can pinpoint the exact paragraph that answers a question.
 - **Retrieval: BM25 over Chinese character bigrams.** This needs no word-segmentation dictionary and works well for proper nouns such as play titles and character names. Question words (*what / why / which…*) are stripped from the query first.
 - **Entity boost.** When the question mentions a play title or a unique character name, all chunks of that play get a score boost. Generic titles that appear in many plays (e.g. "princess") are excluded so they don't pull in unrelated plays.
 - **Noise control.** An absolute threshold plus a relative cut-off (50% of the top score) drops weakly related chunks; when nothing is relevant, the model is told explicitly that the library has no material and must say so instead of guessing.
@@ -168,7 +168,7 @@ npm install
 npm run dev
 ```
 
-Demo accounts: `戏迷雅韵 / 12345678a` (user), `admin / Admin12345` (admin).
+Demo accounts: `shary / <password>` (user), `admin / <password>` (admin). Contact the maintainer for credentials.
 
 **Docker:** copy `.env.example` to `.env`, fill in the values, then run `docker compose up -d --build` and open http://localhost.
 

@@ -298,11 +298,11 @@ BEGIN
         ('智取威虎山', '京剧', '现代', '曲波', '解放战争时期，侦察英雄杨子荣深入威虎山匪巢，以机智勇敢智取匪首座山雕，展现革命英雄主义精神。', '今日痛饮庆功酒，壮志未酬誓不休。\n来日方长显身手，甘洒热血写春秋。', '杨子荣：侦察英雄；座山雕：匪首', NULL, 1450, 150, 1);
     END IF;
 
-    -- 演示用户（戏迷雅韵密码：12345678a；admin 密码：Admin12345，均符合安全策略）
+-- 演示用户（shary 与 admin，密码请向维护者索取；上线前请删除演示账号）
     IF (SELECT COUNT(*) FROM user) = 0 THEN
         INSERT INTO user (username, password, email, nickname, status, role) VALUES
-        ('戏迷雅韵', '$2a$10$Vz2sX5/CzIUzLZRzCxCLiexPv/ThPvSAIUfmk26RXj1dcavi5VZ1G', 'demo@xiqu.com', '戏迷雅韵', 1, 'user'),
-        ('admin', '$2a$10$8LGPidjv7IXqyeWHbsl6P.yY/AjLRFy7mhwh0yb4/NPH14aY0C8h6', 'admin@xiqu.com', '平台管理员', 1, 'admin');
+        ('shary', '$2a$10$QtYDiotFun4OCNw31C1cfuxw5dRoeCap1pvJ9FSuQVrRqxW69pk2O', 'demo@xiqu.com', '戏迷雅韵', 1, 'user'),
+        ('admin', '$2a$10$hej.mMKVstcQM3lztC6GqOo7uHbfIjlQ66tk1kXYJoSS1yjBU4v8q', 'admin@xiqu.com', '平台管理员', 1, 'admin');
     END IF;
 
     -- 社区帖子
